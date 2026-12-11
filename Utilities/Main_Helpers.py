@@ -77,6 +77,8 @@ async def parseargs():
     """Parse system arguments"""
     parser = argparse.ArgumentParser(description='Program')
     parser.add_argument('-load', '--load', type=str, help='Load directory and convert to string')
+    parser.add_argument('-model', '--model', type=str, required=True, help='Path to the model GGUF file')
+    parser.add_argument('-ple', '--ple', '--engram', dest='ple', type=str, default=None, help='Optional extra PLE/engram GGUF loaded alongside the model; needed for split models whose trailing shard is absent (e.g. Qwen4-35B-A3B)')
     try:
         args = parser.parse_args()
     except SystemExit:

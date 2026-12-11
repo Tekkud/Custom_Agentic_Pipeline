@@ -5,7 +5,7 @@ An Agentic Directory Generating Pipeline
 ## Features:
 
 * MCP protocol
-* Edge deployed pipeline developed around Qwen3-Coder-30B-A3B-Instruct
+* Edge deployed pipeline, model-agnostic: supply any llama.cpp GGUF at runtime with -model (developed around Qwen3-Coder-30B-A3B-Instruct, updated for Qwen4-35B-A3B)
 * Efficient KV cache management
 * Shared context management
 * File and directory creation

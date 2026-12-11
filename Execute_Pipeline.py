@@ -45,7 +45,7 @@ async def instantiate_context(task):
 
     # 5. Load Model:
     print(u.bcolors.ENDC + u.bcolors.OKBLUE + "\nLoading Model..." + u.bcolors.ENDC + u.bcolors.DULLGREY)
-    llm = u.load_model("/home/harry/Downloads/Qwen3-Coder-30B-A3B-Instruct-IQ4_XS.gguf")
+    llm = u.load_model(args.model, ple_path = args.ple)
     print(u.bcolors.ENDC)
 
     # 6. Load Initial Request
