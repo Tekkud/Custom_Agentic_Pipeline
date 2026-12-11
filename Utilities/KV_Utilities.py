@@ -109,8 +109,13 @@ def trim_kv(llm, teams):
 
     # Re-add compressed changelog safely
     changelog = stru.compress_changelog(keep_text, teams)
-    changelog_msg = [{"role": "user", "content": changelog}]
-    add_string_to_kv(changelog_msg, llm, teams)
+
+    # Reset counters to match the truncated cache so the overflow guard in
+    # add_string_to_kv doesn't immediately re-trigger trim_kv (infinite recursion)
+    c.basekv_token_count = keep_len
+    c.addtkv_token_count = 0
+
+    add_string_to_kv(changelog, llm, teams)
 
     return True
 

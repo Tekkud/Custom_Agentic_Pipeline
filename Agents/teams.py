@@ -458,7 +458,7 @@ class Teams:
         if self.teams_info.iteration != 0:
             kv_update = await self.debugger.evaluate(llm)
 
-        u.cache_on = True    
+        u.c.cache_on = True    
         prefix_og = copy.deepcopy(u.load_prefix())
         token_index = llm.n_tokens
 
@@ -572,7 +572,7 @@ class Folder_Planner:
     
     async def plan(self, llm):
         
-        u.cache_on = True    
+        u.c.cache_on = True    
         prefix_og = copy.deepcopy(u.load_prefix())
         token_index = llm.n_tokens
 
@@ -629,7 +629,7 @@ class Folder_Planner:
     async def rehash(self, instructions, llm):
 
 
-        u.cache_on = True    
+        u.c.cache_on = True    
         prefix_og = copy.deepcopy(u.load_prefix())
         token_index = llm.n_tokens
 

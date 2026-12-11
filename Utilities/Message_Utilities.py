@@ -4,12 +4,7 @@ from . import constants as c
 #     convert messages to prompt format (for tokenization)
 # '''
 def messages_token_counter(llm, messages):
-    value = 0
-    prompt = ""
-    for message in messages:
-        role = message["role"]
-        content = message["content"]
-        prompt += f"{role.upper()}: {content}\n"
+    prompt = build_chat(messages)
     value = len(llm.tokenize(prompt.encode('utf-8'), special = True))
     return value, prompt
 

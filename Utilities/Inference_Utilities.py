@@ -158,7 +158,7 @@ async def infer(
         if match:
             abort_msg = f"Tool Use Attempt Aborted. {init_msg}"
             msgu.add_message(llm, context, abort_msg, "system")
-            await infer(llm, context, agent_role, suppress_caching, seed, max_tokens, tools)
+            return await infer(llm, context, agent_role, suppress_caching, seed, max_tokens, tools)
         combined_pattern = r"<tool_call>(.*?)</tool_call>"
         matches = list(re.finditer(combined_pattern, inference, re.DOTALL))
         if matches:
@@ -234,8 +234,13 @@ async def tool_loop(matches, context, llm, agent_name, original_task, suppress_c
         next_matches = list(re.finditer(combined_pattern, inference, re.DOTALL))
 
         if next_matches and num_calls < max_calls:
-            await tool_loop(next_matches, context, llm, agent_name, original_task, cache_copy, context_copy, num_calls=num_calls+1, max_calls=max_calls)
-            return
+            # Restore cache state before recursing so the nested call saves and
+            # restores the original value (it re-enables caching for its own loop)
+            c.cache_on = cache_copy
+            # Pass context_copy (accumulated tool messages) and the original
+            # suppress_caching/max_tokens in their proper slots; return the
+            # nested summary instead of discarding it.
+            return await tool_loop(next_matches, context_copy, llm, agent_name, original_task, suppress_caching, max_tokens, num_calls=num_calls+1, max_calls=max_calls)
 
     # Summarization section
     summary_prompt = f'''SUMMARY SECTION -

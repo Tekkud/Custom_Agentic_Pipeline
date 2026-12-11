@@ -92,14 +92,14 @@ def compress_changelog(changelog_text, teams): # should rename to trim
     # Extract most recent debug update
     debugger_structure_pattern = r'<<< DEBUGGER REVIEW START >>>\n(.*?)\n<<< DEBUGGER REVIEW END >>>'
     debugger_structure_matches = list(re.finditer(debugger_structure_pattern, changelog_text, re.DOTALL))
-    debugger_most_recent_structure = debugger_structure_matches[-1].group(0) if structure_matches else ""
+    debugger_most_recent_structure = debugger_structure_matches[-1].group(0) if debugger_structure_matches else ""
     
     # Extract all team entries
     # Pattern matches from "---" to "<<< TEAM OUTPUT END >>>"
     team_entry_pattern = r'\[ITER_(\d+)\]\| ID:(team_\d+) \| ([^\|]+) \| (.*?)<<< TEAM OUTPUT START >>>\n(.*?)<<< TEAM OUTPUT END >>>'
 
     team_matches = re.finditer(team_entry_pattern, changelog_text, re.DOTALL)
-    print("CHANGELOG COMPRESIEDFODSFJDSIOFSDNFDSF SDFSD TREXTE TDSFDSFDSERERSETSFDSFDFDSF", list(re.finditer(team_entry_pattern, changelog_text, re.DOTALL)))
+    print("CHANGELOG COMPRESSED", list(re.finditer(team_entry_pattern, changelog_text, re.DOTALL)))
     # Store most recent entry for each team ID
     most_recent_entries = {}
     

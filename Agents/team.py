@@ -30,18 +30,18 @@ class Team:
         if manager == None:
             self.manager = Manager(self)
         else:
-            manager = manager
+            self.manager = manager
         if worker == None:
             self.worker = Worker(self)
         else:
-            worker = worker
+            self.worker = worker
         if documenter == None:
             self.documenter = Documenter(self)
         else:
-            documenter = documenter
+            self.documenter = documenter
     async def evaluate_team(self, llm):
 
-        u.cache_on = True    
+        u.c.cache_on = True
         prefix_og = copy.deepcopy(u.load_prefix())
         token_index = llm.n_tokens
 
@@ -108,7 +108,7 @@ class Documenter(Team):
         messages = []
         u.add_message(llm, messages, self.team.commenter_inst, "assistant")
         commenter_sysprompt = self.sysprompt + f"\n <TEAM ID: {self.team.info.id}> Please Provide a Unique Status Report. The requests therein must not be present in the changelog. (max 3 lines, no summaries):"
-        u.add_message(llm, messages, self.sysprompt, "user")
+        u.add_message(llm, messages, commenter_sysprompt, "user")
         comment = await u.infer(llm, messages, agent_role = self.name)
         return comment  
 

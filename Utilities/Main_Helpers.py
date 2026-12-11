@@ -48,8 +48,8 @@ input_mgr.start_listener()
 #used for trimming kv cache
 temp_ctx_overhead = 5500
 context_total = 32000
-u.temp_ctx_overhead = temp_ctx_overhead
-u.context_total = context_total
+u.c.temp_ctx_overhead = temp_ctx_overhead
+u.c.context_total = context_total
 
 
 #Format tools as returned by MCP server
@@ -123,7 +123,7 @@ async def init_kv_cache(context, llm):
     #---------
     # Load global prompt into kv cache
     #---------
-    u.base_ctx = context
+    u.c.base_ctx = context
 
     u.gen_kv_cache_from_string(llm, context)
     
@@ -133,7 +133,7 @@ async def init_kv_cache(context, llm):
 
 
     
-    u.basekv_token_count = initial_token_count
+    u.c.basekv_token_count = initial_token_count
 
     print("Generated/Saved KV Cache.")
     print(f"Initial Token Count: {initial_token_count} Tokens")
